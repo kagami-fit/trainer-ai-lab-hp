@@ -150,9 +150,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .form-box{border:1px solid var(--line);background:#F9FCFB;padding:28px;border-radius:8px}.form-box input,.form-box textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;margin-top:8px;font:inherit}.form-box label{display:block;margin-bottom:14px;font-weight:700}.form-box textarea{min-height:150px}.form-note{font-size:13px;color:var(--muted)}
 .privacy-body{max-width:850px}.privacy-body h2{font-size:24px;color:var(--navy);margin-top:36px}.privacy-body p{color:#4A5863}
 @media (max-width:768px){.wrap,.wide{width:min(calc(100% - 32px),1160px)}}
- (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
+@media (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
 @media (max-width:980px){.nav{display:none}.hero-inner,.empathy-grid,.reason-grid,.board,.message-wrap,.faq-layout,.news-layout,.contact-row,.info-grid,.page-split{grid-template-columns:1fr}.reason-side,.faq-side{position:static}.deliver{border-left:0;border-top:1px solid var(--line)}.kanban,.plans,.voice-grid,.contact-cards{grid-template-columns:1fr 1fr}.proof-field{min-height:0;display:grid;gap:34px}.proof-stat{position:static!important;text-align:left!important}.footer-info,.footer-cta .wrap{grid-template-columns:1fr}.hero-panel{justify-self:start}.hint{display:none}}
 @media (max-width:640px){.sec{padding:72px 0}.sec-title{font-size:30px}.lead{font-size:16px}.hero h1,.hero h2{font-size:38px}.hero-card.c1 .hero-panel{display:none}.hero-card.c1 .hero-copy{padding-top:34px}.hero-card.c1::after{background:linear-gradient(90deg,rgba(12,23,38,.94),rgba(12,23,38,.78))}.hero-card.c2 .ph{display:none}.hero-card.c2 .hero-copy{padding-top:20px}.hero-card{min-height:auto;padding:106px 0 72px;position:relative}.hero-inner{gap:26px}.hero-panel img{height:260px}.hero-rules,.kanban,.plans,.voice-grid,.contact-cards{grid-template-columns:1fr}.reason{grid-template-columns:1fr}.reason-no{font-size:48px}.proof-stat.s1 .v,.num-big{font-size:82px}.proof-stat.s2 .v,.proof-stat.s3 .v{font-size:72px}.contact-huge{font-size:64px}.nav-pill{max-width:calc(100% - 22px);gap:12px;padding:9px 10px}.brand span{font-size:14px;max-width:146px;overflow:hidden;text-overflow:ellipsis}.nav-cta{padding:9px 12px}.page-hero{padding:126px 0 68px}.page-hero h1{font-size:34px}.info-table div{grid-template-columns:1fr}.news-row{grid-template-columns:96px 1fr}.news-row img{width:96px;height:72px}}
+
+/* Brand refresh: supplied Trainer AI Lab logo tone */
+:root{--navy:#061624;--ink:#EAFBFF;--green:#11F3D5;--cyan:#1687FF;--mist:#02070D;--white:#F7FBFF;--line:rgba(17,243,213,.20);--muted:#9BB7C9;--dark:#010307;--shadow:0 28px 80px rgba(0,225,255,.14);--ai:#0A7CFF;--ai2:#061624;--shu:#11F3D5;--yama:#1687FF;--yama2:#11F3D5;--kami:#F7FBFF;--kami2:#06111C;--body:#C2D2DF}
+body{background:#02070D;color:#EAFBFF}
+body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(circle at 18% 16%,rgba(17,243,213,.13),transparent 24%),radial-gradient(circle at 84% 8%,rgba(22,135,255,.16),transparent 26%),linear-gradient(rgba(17,243,213,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(22,135,255,.05) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px}
+.site-header{top:14px}
+.nav-pill{border-radius:8px;border:1px solid rgba(17,243,213,.34);background:rgba(1,5,10,.82);box-shadow:0 0 0 1px rgba(22,135,255,.18),0 18px 60px rgba(0,0,0,.55),0 0 42px rgba(17,243,213,.14);backdrop-filter:blur(18px) saturate(145%)}
+.site-header.is-compact .nav-pill{background:rgba(1,5,10,.94)}
+.brand{position:relative;gap:0}.brand img{width:178px;height:50px;object-fit:contain;border-radius:3px}.brand span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nav a{color:rgba(234,251,255,.76)}.nav a[aria-current="page"],.nav a:hover{color:#fff;text-shadow:0 0 14px rgba(17,243,213,.44)}
+.nav-cta,.btn{border-radius:8px;background:linear-gradient(135deg,#11F3D5,#1687FF);color:#001018;box-shadow:0 0 26px rgba(17,243,213,.26),0 15px 35px rgba(22,135,255,.18)}
+.btn.is-ghost{background:transparent;color:#EAFBFF;border-color:rgba(17,243,213,.32)}
+.sec-title,.reason h3,.lane b,.deliver h3,.info-table b,.task b,.sub-list h2,.privacy-body h2{color:#F7FBFF}
+.lead,.reason p,.lane p,.news-row p,.privacy-body p,.form-note{color:#B8CAD8}
+.sec-eyebrow,.chip,.lane span,.hero-tag{color:#11F3D5}
+.hero-card::after{background:linear-gradient(90deg,rgba(1,3,7,.96),rgba(1,7,13,.78) 54%,rgba(1,8,15,.36))}
+.hero-card.c1 .ph{filter:saturate(1.15) contrast(1.18) brightness(.55)}
+.hero h1,.hero h2{text-shadow:0 0 34px rgba(17,243,213,.16)}
+.hero-panel{background:rgba(0,0,0,.42);border:1px solid rgba(17,243,213,.34);box-shadow:0 0 0 1px rgba(22,135,255,.14),0 30px 90px rgba(0,0,0,.5),0 0 70px rgba(17,243,213,.16)}
+.hero-panel img{height:430px;object-fit:contain;background:#000}
+.hero-card.c2{background:#02070D;color:#F7FBFF}.hero-card.c2::after{background:linear-gradient(90deg,rgba(1,5,10,.94),rgba(4,18,31,.82) 60%,rgba(17,243,213,.16))}.hero-card.c2 p{color:#BCD1DE}.hero-rules{background:rgba(17,243,213,.22);border-color:rgba(17,243,213,.22)}.hero-rules div{background:rgba(4,17,28,.84);color:#C8D9E5}.hero-rules b{color:#fff}
+.empathy,.service-board,.message,.faq,.news,.info-sec,.page-sec{background:#06101A;color:#EAFBFF}
+.reasons,.process,.cta-final{background:#02070D}
+.browser,.board,.deliver,.form-box,.widget,.p-card{background:rgba(5,18,30,.86);border-color:rgba(17,243,213,.20);box-shadow:var(--shadow)}
+.browser-bar,.tab-item,.note,.task,.col,.plan,.price-map{background:rgba(2,10,18,.86);border-color:rgba(17,243,213,.20);color:#EAFBFF}
+.memo,.contact-card,.site-footer{background:#010307}.memo{border:1px solid rgba(17,243,213,.28)}.memo p{color:#F7FBFF}
+.reason-list{border-top-color:rgba(17,243,213,.55)}.reason{border-bottom-color:rgba(17,243,213,.18)}.reason-no{color:transparent;-webkit-text-stroke:1.3px #11F3D5}
+.proof,.pricing{background:#010307}.proof::before,.pricing::before{mix-blend-mode:screen;opacity:.16}.proof-stat .v,.num-big,.price{color:#11F3D5}.proof-stat.s2 .v{color:#1687FF}
+.voice,.deliver li{background:rgba(5,18,30,.72);border-color:rgba(17,243,213,.18)}
+.note{border-left-color:#11F3D5}.note b{color:#F7FBFF}
+.faq-q{color:#EAFBFF}.faq-a{color:#B8CAD8}.faq-item,.acc{border-color:rgba(17,243,213,.18)}
+.news-row{border-bottom-color:rgba(17,243,213,.18)}.news-row h3{color:#F7FBFF}
+.info-table{border-top-color:rgba(17,243,213,.22)}.info-table div{border-bottom-color:rgba(17,243,213,.16)}
+.contact-huge{color:#F7FBFF;text-shadow:0 0 36px rgba(17,243,213,.22)}.contact-card{border:1px solid rgba(17,243,213,.24);background-image:radial-gradient(circle at 12% 18%,rgba(17,243,213,.18),transparent 30%),linear-gradient(rgba(17,243,213,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(22,135,255,.08) 1px,transparent 1px)}
+.footer-brand img{width:260px;height:auto;object-fit:contain;border-radius:3px}.footer-info p,.footer-info a{color:rgba(234,251,255,.70)}
+.page-hero{background:#010307}.page-hero::before{background:url("src/brand-logo-square.png") center/cover;opacity:.18;filter:saturate(1.12)}
+.post-hero h1,.post-body h2,.post-body h3,.p-card__ttl{color:#F7FBFF}.post-body p,.p-card__ex{color:#C2D2DF}
+@media (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
+@media (max-width:640px){.brand img{width:134px;height:38px}.nav-pill{border-radius:8px}.hero-card.c1 .hero-panel{display:none}.hero-card.c1 .ph{background-image:url("src/brand-logo-square.png");background-size:158% auto;background-position:center 12%;opacity:.55}.hero-card.c1::after{background:linear-gradient(180deg,rgba(1,3,7,.88),rgba(1,3,7,.92))}.hero h1,.hero h2{font-size:37px}.footer-brand img{width:210px}}
 </style>
 <script>document.documentElement.className+=" j";</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -174,7 +213,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <meta name="twitter:image" content="https://kagami-fit.github.io/trainer-ai-lab-hp/src/ogp.jpg">
 <link rel="icon" type="image/png" href="src/favicon.png">
 <link rel="apple-touch-icon" href="src/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#010307">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "LocalBusiness"], "name": "Trainer AI Lab", "url": "https://kagami-fit.github.io/trainer-ai-lab-hp/", "description": "Trainer AI Lab は、パーソナルトレーナー向けにAI講座と個別AIコンサルを提供し、業務洗い出しからAI活用を支援するサービスです。", "logo": "https://kagami-fit.github.io/trainer-ai-lab-hp/src/logo.png", "telephone": "★要確認", "address": {"@type": "PostalAddress", "streetAddress": "★要確認"}, "areaServed": "全国オンライン／東京・自由が丘、東横線沿線のレンタルジム", "openingHours": "★要確認"}, {"@type": "WebSite", "name": "Trainer AI Lab", "url": "https://kagami-fit.github.io/trainer-ai-lab-hp/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "種別", "acceptedAnswer": {"@type": "Answer", "text": "語"}}, {"@type": "Question", "name": "メインKW", "acceptedAnswer": {"@type": "Answer", "text": "パーソナルトレーナー AI わからない／パーソナルトレーナー AI 使い方"}}, {"@type": "Question", "name": "サブKW", "acceptedAnswer": {"@type": "Answer", "text": "トレーナー 業務効率化 AI／ChatGPT トレーナー 活用法／AIコンサル パーソナルトレーナー"}}, {"@type": "Question", "name": "地域", "acceptedAnswer": {"@type": "Answer", "text": "全国オンライン／東京／自由が丘／東横線沿線"}}, {"@type": "Question", "name": "関連エンティティ", "acceptedAnswer": {"@type": "Answer", "text": "パーソナルトレーナー、ChatGPT、Gemini、Claude、食事指導、カルテ入力、SNS投稿、ブログ作成、ホームページ制作、業務改善、レストラン業務改善"}}]}]}
 </script>
@@ -185,7 +224,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <!-- ZOROYA:HEADER -->
 <header class="site-header" data-header>
   <div class="nav-pill">
-    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="src/logo.webp"><img src="src/logo.png" alt="" loading="eager" decoding="async" fetchpriority="high"></picture><span>Trainer AI Lab</span></a>
+    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="src/brand-logo-wide.webp"><img src="src/brand-logo-wide.png" alt="Trainer AI Lab" loading="eager" decoding="async" fetchpriority="high"></picture><span>Trainer AI Lab</span></a>
     <nav class="nav" aria-label="主要メニュー"><a href="index.html" aria-current="page">トップ</a><a href="service.html">サービス</a><a href="about.html">代表プロフィール</a><a href="news.html">コラム</a><a href="contact.html">無料相談</a></nav>
     <a class="nav-cta" href="contact.html">無料相談</a>
   </div>
@@ -198,7 +237,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   <div class="stack">
     <section class="hero-card c1"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
       <div class="hero-copy"><div class="hero-tag">TRAINER AI LAB</div><h1>AIの使い道で<br>もう止まらない</h1><p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p><a class="btn" href="contact.html">無料相談で使い道を整理する</a></div>
-      <div class="hero-panel"><picture><source type="image/webp" srcset="src/fv.webp"><img src="src/fv.jpg" alt="トレーナー業務とAI活用を整理するイメージ" loading="eager" decoding="async" fetchpriority="high"></picture></div>
+      <div class="hero-panel"><picture><source type="image/webp" srcset="src/brand-logo-square.webp"><img src="src/brand-logo-square.png" alt="Trainer AI Labのロゴ" loading="eager" decoding="async" fetchpriority="high"></picture></div>
     </div></section>
     <section class="hero-card c2"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
       <div class="hero-copy"><div class="hero-tag">OUR PROMISE</div><h2>AIに任せる部分と、<br>人が向き合う部分を分ける。</h2><p>全部を一気に変える必要はありません。今の仕事を棚卸しして、カルテ、LINE、SNS、ブログのどこから使うかを決めます。</p>
@@ -255,7 +294,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
     <a class="btn" href="contact.html">無料相談で使い道を整理する</a>
   </div></div>
   <div class="wrap footer-info">
-    <div><div class="footer-brand">Trainer AI Lab</div><p>代表：加賀美迅人<br>対応エリア：全国オンライン／東京・自由が丘、東横線沿線のレンタルジム<br>住所：★要確認<br>電話：★要確認<br>メール：★要確認</p></div>
+    <div><div class="footer-brand"><picture><source type="image/webp" srcset="src/brand-logo-wide.webp"><img src="src/brand-logo-wide.png" alt="Trainer AI Lab"></picture></div><p>代表：加賀美迅人<br>対応エリア：全国オンライン／東京・自由が丘、東横線沿線のレンタルジム<br>住所：★要確認<br>電話：★要確認<br>メール：★要確認</p></div>
     <div><b class="chip">SITEMAP</b><a href="index.html">トップ</a><a href="service.html">サービス</a><a href="about.html">代表プロフィール</a><a href="news.html">コラム</a><a href="contact.html">無料相談</a><a href="privacy.html">プライバシーポリシー</a></div>
     <div><b class="chip">SERVICE</b><p>パーソナルトレーナー向けAI講座<br>個別AIコンサル<br>レストラン業務改善・経営者AI活用支援</p></div>
   </div>
