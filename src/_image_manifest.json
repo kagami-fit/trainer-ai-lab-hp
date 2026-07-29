@@ -1,0 +1,222 @@
+{
+  "model": "gpt-image-2",
+  "palette": "Deep navy #10243E, fresh green #42B883, signal cyan #24B7D8, soft mist #F4F7F6, clean white. Sharp modern Japanese fitness-tech atmosphere, warm and practical, no robot cliches, no Japanese text in images.",
+  "items": [
+    {
+      "file": "logo.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create a minimal abstract symbol mark only for Trainer AI Lab, a Japanese AI support service for personal trainers. Motif: a simple connection between a human movement path and a data grid. Type D sharp modern: straight lines, grid discipline, vivid single accent. Pure white #FFFFFF background for knockout later. Simple enough to read at 40px. No letters, no words, no text, no wordmark, no watermark."
+    },
+    {
+      "file": "fv.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a high-quality first-view visual for a Japanese one-page homepage. Business: AI course and individual AI consulting for personal trainers. Audience: independent personal trainers who want to use AI for client records, LINE replies, SNS posts, blogs, and homepage creation but do not know where to start. Visual: a modern personal training studio desk after a session, laptop open, tablet with abstract workflow cards, training notebook, smartphone, clean gym equipment in background. Leave calm negative space on the left for HTML headline and CTA. Premium but not flashy, believable, warm, no robot imagery, no text."
+    },
+    {
+      "file": "profile.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a trustworthy profile-style visual for a Japanese male representative who is a personal trainer and AI utilization consultant. Natural fitness studio or simple workspace, laptop and training notes nearby, calm confidence, approachable, not stock-photo exaggerated. Composition suitable for circular crop. No text, no watermark."
+    },
+    {
+      "file": "badge-1.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one authority badge image for a Japanese homepage. Theme: 1500 annual coaching sessions. Use clean navy, fresh green, signal cyan, thin geometric ring, simple icon of people and training. Numerals 1500 may appear large; avoid Japanese text. Pure white #FFFFFF background for knockout later. Readable on mobile, not flashy, no watermark."
+    },
+    {
+      "file": "badge-2.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one authority badge image for a Japanese homepage. Theme: 3 personal gym launches. Use clean navy, fresh green, signal cyan, thin geometric ring, simple icon of three studio blocks. Numeral 3 may appear large; avoid Japanese text. Pure white #FFFFFF background for knockout later. Readable on mobile, not flashy, no watermark."
+    },
+    {
+      "file": "badge-3.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one authority badge image for a Japanese homepage. Theme: fitness qualifications and contest achievement. Use clean navy, fresh green, signal cyan, thin geometric ring, simple medal and certificate icon. Short English text OK: PROOF. Avoid Japanese text. Pure white #FFFFFF background for knockout later. Readable on mobile, not flashy, no watermark."
+    },
+    {
+      "file": "case-1.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a realistic case/result image for AI-assisted blog creation by a personal trainer. Scene: laptop on a training studio desk, organized article drafts represented as abstract cards on screen, training notebook and water bottle nearby, gym softly visible. No readable text, no fake UI details, no watermark. Warm practical fitness-tech atmosphere."
+    },
+    {
+      "file": "case-2.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a realistic case/result image for reducing client record entry time in a personal training business. Scene: trainer's hands organizing digital client records on tablet and handwritten session notes, clean gym background, efficient workflow feeling. No readable text, no watermark."
+    },
+    {
+      "file": "case-3.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a realistic case/result image for AI-assisted SNS post planning for personal trainers. Scene: smartphone and laptop with abstract social media card layouts, training mat and dumbbell nearby, natural light, modern but not flashy. No readable text, no logos, no watermark."
+    },
+    {
+      "file": "voice-1.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a natural customer voice portrait/context image. A young Japanese personal trainer in a small studio, relaxed thoughtful expression, holding a notebook and phone, feels like someone unsure how to use AI. Warm, believable, not staged. No text."
+    },
+    {
+      "file": "voice-2.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a natural customer voice portrait/context image. A Japanese personal trainer at a desk after a session, laptop open, slightly relieved expression, gym equipment in background. Warm, believable, not staged. No text."
+    },
+    {
+      "file": "voice-3.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a natural customer voice portrait/context image. A Japanese trainer checking a smartphone in a studio, thinking about food guidance and client messaging, soft natural light, approachable, not stock-photo. No text."
+    },
+    {
+      "file": "hero-sub.jpg",
+      "aspect": "tall",
+      "transparent": false,
+      "prompt": "Create a vertical companion visual for a fitness-tech homepage hero. Modern personal trainer workspace: laptop, smartphone, client notes, simple data cards, resistance band, clean gym wall. Sharp modern composition, spacious, no readable text."
+    },
+    {
+      "file": "service-ai-course.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a service image for an AI course for personal trainers. Small online lesson scene, trainer learning on laptop with training notes and simple workflow diagrams, warm and practical, no readable text, no watermark."
+    },
+    {
+      "file": "service-consulting.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a service image for individual AI consulting for personal trainers. Consultant and trainer reviewing a workflow map on a laptop and tablet in a clean studio meeting setting. Practical, calm, modern, no readable text."
+    },
+    {
+      "file": "section-bg-workflow.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a wide background image for a workflow section. Abstract but concrete personal trainer business workflow: client record cards, messaging bubbles, SNS planning cards, blog cards connected by clean lines on a desk. Navy, green, cyan accents. No readable text."
+    },
+    {
+      "file": "section-bg-training.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a wide editorial photo for a personal training studio. Clean gym space, laptop and notebook on a bench, subtle data-grid light overlay, human and AI working together atmosphere. No text, no robot."
+    },
+    {
+      "file": "section-bg-desk.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a wide editorial photo of a trainer's desk after sessions. Client notes, tablet, smartphone, laptop, coffee, simple gym equipment nearby. Organized but realistic. Modern Japanese fitness-tech mood. No readable text."
+    },
+    {
+      "file": "feature-carte.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a square feature image showing client session record organization for a personal trainer. Tablet, handwritten notes, simple abstract data blocks, clean gym desk. No readable text."
+    },
+    {
+      "file": "feature-line.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a square feature image showing AI-assisted client messaging for a personal trainer. Smartphone with abstract chat bubbles, nutrition notes, calm desk, no readable text, no app logos."
+    },
+    {
+      "file": "feature-sns.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a square feature image showing SNS content planning for a personal trainer. Phone, laptop, abstract post cards, training props, bright modern composition. No readable text."
+    },
+    {
+      "file": "feature-blog.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a square feature image showing blog article planning with AI for a personal trainer. Laptop, article outline represented by non-readable abstract blocks, fitness book and notes nearby. No text."
+    },
+    {
+      "file": "process-consult.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a process image for free consultation. Trainer and consultant discussing current workflow over laptop, friendly but professional, clean studio or online meeting feel. No readable text."
+    },
+    {
+      "file": "process-course.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a process image for AI course learning. Online lesson screen abstracted, trainer taking notes, practical workshop atmosphere, no readable text, no logos."
+    },
+    {
+      "file": "process-follow.jpg",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a process image for follow-up AI consulting. Workflow cards being refined, laptop and training notes, feeling of ongoing improvement, warm and modern, no readable text."
+    },
+    {
+      "file": "authority-restaurant.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a subtle authority-support image showing business workflow improvement beyond fitness. A restaurant operations desk with tablet, reservation notes, menu planning, clean workflow cards, no readable text. This should feel like proof of practical AI consulting, not the main business."
+    },
+    {
+      "file": "texture-grid.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create a thin modern grid pattern decoration asset. Type D sharp modern: straight lines, grid discipline, high contrast, signal cyan and navy only. Centered with generous margin. Pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "texture-paper.png",
+      "aspect": "square",
+      "transparent": false,
+      "prompt": "Create a subtle soft mist paper-grain texture for a Japanese homepage background. Very light off-white and soft gray-green, refined, not beige dominant, no text."
+    },
+    {
+      "file": "decor-line-1.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create a single sharp diagonal line decoration asset for a modern fitness-tech homepage. Navy and cyan, centered with generous margin, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "decor-line-2.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create a single geometric connector-line decoration asset for a modern fitness-tech homepage. Fresh green and navy, centered, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "icon-chat.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one straight-line icon for client chat support. Sharp modern, navy and cyan, centered, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "icon-note.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one straight-line icon for client notes and records. Sharp modern, navy and green, centered, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "icon-sns.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one straight-line icon for SNS content planning. Sharp modern, navy and cyan, centered, pure white #FFFFFF background for knockout later. No text, no platform logo."
+    },
+    {
+      "file": "icon-homepage.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one straight-line icon for homepage creation. Sharp modern, navy and green, centered, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "icon-food.png",
+      "aspect": "square",
+      "transparent": true,
+      "prompt": "Create one straight-line icon for food guidance and nutrition notes. Sharp modern, navy and fresh green, centered, pure white #FFFFFF background for knockout later. No text."
+    },
+    {
+      "file": "ogp.jpg",
+      "aspect": "wide",
+      "transparent": false,
+      "prompt": "Create a wide OGP image for Trainer AI Lab, an AI utilization support service for personal trainers. Fitness studio desk, laptop, workflow cards, training tools, deep navy and fresh green accents, premium modern composition. Leave space for later HTML/Pillow text overlay, but do not include any text now."
+    }
+  ]
+}

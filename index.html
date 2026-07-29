@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainer AI Lab｜トレーナー向けAI活用支援</title>
+<meta name="description" content="Trainer AI Labは、パーソナルトレーナー向けにAI講座と個別AIコンサルを提供します。カルテ、LINE、SNS、ブログなど現場業務に合わせてAI活用を整理します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--ink:#16202A;--green:#42B883;--cyan:#24B7D8;--mist:#F4F7F6;--white:#FFFFFF;--line:rgba(16,36,62,.14);--muted:#66727B;--dark:#0C1726;--shadow:0 24px 70px rgba(16,36,62,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:"Zen Kaku Gothic New","Zen Kaku Gothic",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;mix-blend-mode:multiply;background-image:linear-gradient(rgba(16,36,62,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,36,62,.06) 1px,transparent 1px);background-size:36px 36px}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,.lead,.btn,summary{word-break:auto-phrase;text-wrap:balance}
+h1,h2,h3,p{margin-top:0}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;position:relative;z-index:1}
+.wide{width:min(1320px,calc(100% - 40px));margin:0 auto}
+.sec{position:relative;padding:104px 0}
+.sec-eyebrow{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700;display:inline-flex;align-items:center;gap:12px}
+.sec-eyebrow::before{content:"";width:34px;height:2px;background:currentColor}
+.sec-title{font-size:42px;line-height:1.34;font-weight:900;margin:14px 0 18px;color:var(--navy)}
+.lead{font-size:18px;line-height:2;color:#42505A}
+.mono{font-family:"Space Grotesk",sans-serif}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--navy);font-weight:900;padding:10px 16px;z-index:999}
+.skip-link:focus{left:8px;top:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.site-header{position:fixed;top:16px;left:0;right:0;z-index:80;display:flex;justify-content:center;pointer-events:none}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:22px;padding:10px 12px 10px 18px;border:1px solid rgba(255,255,255,.34);background:rgba(16,36,62,.72);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 22px 60px rgba(12,23,38,.28);border-radius:999px;color:#fff;transition:.25s}
+.site-header.is-compact .nav-pill{background:rgba(16,36,62,.9);transform:translateY(-4px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;object-fit:contain}
+.nav{display:flex;align-items:center;gap:18px}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;color:rgba(255,255,255,.82)}
+.nav a[aria-current="page"],.nav a:hover{color:#fff}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;text-decoration:none;font-weight:900;white-space:nowrap}
+.nav-cta{font-size:13px;border-radius:999px;padding:10px 18px;background:var(--white);color:var(--navy)}
+.btn{border-radius:999px;padding:15px 26px;background:var(--green);color:var(--navy);box-shadow:0 15px 35px rgba(66,184,131,.26)}
+.btn.is-ghost{background:transparent;color:var(--navy);box-shadow:none;border:1px solid var(--line)}
+.hero{background:var(--dark);color:#fff}
+.stack{position:relative}
+.hero-card{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:104px 0}
+.hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,23,38,.9),rgba(12,23,38,.72) 52%,rgba(12,23,38,.35));z-index:0}
+.hero-card .ph{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;filter:saturate(.98) contrast(1.05)}
+.hero-card.c1 .ph{background-image:url("src/fv.jpg")}
+.hero-card.c2{background:linear-gradient(135deg,#EAF7F0,#C8F2E0);color:var(--navy)}
+.hero-card.c2::after{background:linear-gradient(90deg,rgba(234,247,240,.96),rgba(234,247,240,.8) 56%,rgba(66,184,131,.18))}
+.hero-card.c2 .ph{background-image:url("src/hero-sub.jpg");left:58%;opacity:.7;filter:saturate(.95)}
+.hero-card.c3 .ph{background-image:url("src/section-bg-desk.jpg")}
+.hero-inner{width:min(1320px,calc(100% - 40px));margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:.46fr .54fr;gap:44px;align-items:center}
+.hero-copy{max-width:620px}
+.hero-tag{font-family:"Space Grotesk",sans-serif;letter-spacing:.22em;font-size:12px;color:var(--green);font-weight:700;margin-bottom:22px}
+.hero h1{font-size:64px;line-height:1.18;margin:0 0 24px;font-weight:900}
+.hero h2{font-size:58px;line-height:1.18;margin:0 0 24px;font-weight:900}
+.hero p{font-size:18px;line-height:2;color:rgba(255,255,255,.78);max-width:34em}
+.hero-card.c2 p{color:#344450}
+.hero-panel{justify-self:end;width:min(520px,100%);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);padding:22px;border-radius:8px}
+.hero-panel img{height:360px;width:100%;object-fit:cover;border-radius:6px}
+.hero-rules{display:grid;grid-template-columns:1fr;gap:1px;background:rgba(16,36,62,.16);margin-top:28px;border:1px solid rgba(16,36,62,.16)}
+.hero-rules div{background:rgba(255,255,255,.74);padding:16px;font-size:13px;color:#31414C}
+.hero-rules b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.num-big{font-family:"Space Grotesk",sans-serif;font-size:132px;line-height:1;font-weight:700;color:var(--green)}
+.num-big small{font-size:36px;color:#fff}
+.hint{position:fixed;right:18px;bottom:22px;z-index:20;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.24em;writing-mode:vertical-rl}
+.empathy{background:#fff}
+.empathy-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.browser{border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);border-radius:8px;overflow:hidden}
+.browser-bar{height:42px;background:#EEF3F4;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.tab-list{padding:18px;display:grid;gap:10px}
+.tab-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#F9FBFB;font-size:14px}
+.tab-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.memo{margin-top:18px;background:var(--navy);color:#fff;padding:26px;border-radius:8px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.memo p{font-size:20px;line-height:2;margin:0}
+.reasons{background:var(--mist)}
+.reason-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:58px;align-items:start}
+.reason-side{position:sticky;top:110px}
+.reason-list{border-top:1px solid var(--navy)}
+.reason{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:34px 0;border-bottom:1px solid var(--line)}
+.reason-no{font-family:"Space Grotesk",sans-serif;font-size:62px;line-height:1;color:transparent;-webkit-text-stroke:1.3px var(--green);font-weight:700}
+.reason h3{font-size:24px;line-height:1.5;margin-bottom:8px;color:var(--navy)}
+.reason p{margin:0;color:#4A5863}
+.service-board{background:#fff}
+.board{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.lane{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:24px 30px;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane span,.chip{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--green);font-weight:700}
+.lane b{display:block;font-size:22px;color:var(--navy);margin-bottom:5px}
+.lane p{margin:0;color:var(--muted);font-size:14px}
+.deliver{border-left:1px solid var(--line);padding:34px;background:linear-gradient(180deg,#fff,#F8FCFA)}
+.deliver h3{font-size:28px;color:var(--navy)}
+.deliver li{list-style:none;border:1px solid var(--line);padding:15px 16px;margin-bottom:12px;border-radius:8px;background:#fff;display:flex;justify-content:space-between;gap:14px}
+.proof{background:var(--dark);color:#fff;overflow:hidden}
+.proof .sec-title{color:#fff}
+.proof .lead{color:rgba(255,255,255,.72)}
+.proof-field{position:relative;min-height:520px;margin-top:34px}
+.proof-stat{position:absolute}
+.proof-stat .v{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:.9;color:var(--green)}
+.proof-stat .l{font-size:14px;color:rgba(255,255,255,.68);margin-top:10px}
+.proof-stat.s1{left:0;top:0}.proof-stat.s1 .v{font-size:150px}
+.proof-stat.s2{right:10%;top:90px;text-align:right}.proof-stat.s2 .v{font-size:96px;color:var(--cyan)}
+.proof-stat.s3{left:22%;top:280px}.proof-stat.s3 .v{font-size:118px}
+.proof-stat.s4{right:0;top:340px}.proof-stat.s4 .v{font-size:76px;color:#fff;-webkit-text-stroke:1px var(--green)}
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.voice{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:20px;border-radius:8px}
+.voice img{width:72px;height:72px;object-fit:cover;border-radius:50%;margin-bottom:14px}
+.voice p{color:rgba(255,255,255,.78);margin:0}
+.message{background:#fff;overflow:hidden}
+.message-wrap{display:grid;grid-template-columns:.86fr 1.14fr;gap:44px;align-items:center}
+.portrait{position:relative}
+.portrait img{width:100%;height:560px;object-fit:cover;object-position:center top;border-radius:8px;box-shadow:var(--shadow)}
+.note-stack{display:grid;gap:14px;margin-top:22px}
+.note{border-left:3px solid var(--green);padding:14px 18px;background:#F9FCFB;border-radius:0 8px 8px 0}
+.note b{color:var(--navy)}
+.pricing{background:linear-gradient(135deg,var(--navy),#0B1624);color:#fff;overflow:hidden}
+.pricing::before{content:"";position:absolute;inset:0;background:url("src/section-bg-training.jpg") center/cover;opacity:.18}
+.pricing .sec-title{color:#fff}
+.price-map{position:relative;z-index:1;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);padding:30px;border-radius:8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.plan{border:1px solid rgba(255,255,255,.18);background:rgba(12,23,38,.58);padding:22px;border-radius:8px}
+.plan h3{font-size:23px}.price{font-family:"Space Grotesk",sans-serif;font-size:34px;color:var(--green);font-weight:700}.plan p,.plan li{color:rgba(255,255,255,.72);font-size:14px}.plan ul{padding-left:18px}
+.faq{background:#fff}
+.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:start}
+.faq-side{position:sticky;top:110px}
+.acc{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:grid;grid-template-columns:48px 1fr 28px;gap:12px;align-items:center;padding:22px 0;background:transparent;border:0;color:var(--ink);text-align:left;cursor:pointer}
+.faq-q .no{font-family:"Space Grotesk";font-size:13px;color:var(--green);font-weight:700}.faq-q .tx{font-weight:900}.faq-q .ic{font-size:24px;color:var(--green)}
+.faq-a{display:none;padding:0 0 22px 60px;color:var(--muted);font-size:15px}.faq-item.is-open .faq-a{display:block}.faq-item.is-open .ic{transform:rotate(45deg)}
+.process{background:var(--mist)}
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.col{border:1px solid var(--line);background:rgba(255,255,255,.78);padding:16px;border-radius:8px;min-height:280px}
+.col h3{font-family:"Space Grotesk";font-size:11px;letter-spacing:.14em;color:var(--green)}
+.task{background:#fff;border:1px solid var(--line);padding:14px;border-radius:8px;margin-top:12px}.task b{display:block;color:var(--navy)}.task p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.news{background:#fff}
+.news-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:46px}
+.news-row{display:grid;grid-template-columns:128px 1fr;gap:20px;padding:20px 0;border-bottom:1px dashed var(--line);text-decoration:none}
+.news-row img{width:128px;height:88px;object-fit:cover;border-radius:8px}.news-row h3{font-size:18px;margin:4px 0;color:var(--navy)}.news-row p{font-size:14px;color:var(--muted);margin:0}
+.cta-final{background:var(--mist);overflow:hidden}
+.contact-row{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}.contact-huge{font-family:"Space Grotesk";font-size:118px;line-height:.9;color:var(--navy);font-weight:700}
+.contact-cards{display:grid;grid-template-columns:1fr;gap:12px}.contact-card{background:var(--navy);color:#fff;padding:22px;border-radius:8px;text-decoration:none;min-height:136px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px}.contact-card span{color:var(--green);font-family:"Space Grotesk";font-size:11px;letter-spacing:.14em}
+.info-sec{background:#fff}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}.info-table{border-top:1px solid var(--line)}.info-table div{display:grid;grid-template-columns:130px 1fr;padding:14px 0;border-bottom:1px solid var(--line);gap:18px}.info-table b{color:var(--navy)}
+.site-footer{background:var(--dark);color:#fff;position:relative;z-index:1}.footer-cta{border-bottom:1px solid rgba(255,255,255,.12);padding:64px 0}.footer-cta .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}.footer-cta h2{font-size:38px;line-height:1.4;margin:0}.footer-info{padding:48px 0;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}.footer-info p,.footer-info a{color:rgba(255,255,255,.68);font-size:14px}.footer-info a{display:block;text-decoration:none;padding:4px 0}.footer-info a:hover{color:#fff}.footer-brand{font-size:24px;font-weight:900}.copy{border-top:1px solid rgba(255,255,255,.12);padding:18px 0;color:rgba(255,255,255,.5);font-family:"Space Grotesk";font-size:12px}
+.page-hero{position:relative;padding:150px 0 86px;background:var(--navy);color:#fff;overflow:hidden}.page-hero::before{content:"";position:absolute;inset:0;background:url("src/section-bg-desk.jpg") center/cover;opacity:.24}.page-hero h1{font-size:48px;line-height:1.28;margin:14px 0}.page-hero p{color:rgba(255,255,255,.76);max-width:42em}.crumb{font-size:13px;color:rgba(255,255,255,.65)}
+.page-sec{padding:88px 0;background:#fff}.page-split{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}.sub-list{border-top:1px solid var(--line)}.sub-list article{padding:24px 0;border-bottom:1px solid var(--line)}.sub-list h2{font-size:26px;color:var(--navy)}
+.form-box{border:1px solid var(--line);background:#F9FCFB;padding:28px;border-radius:8px}.form-box input,.form-box textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;margin-top:8px;font:inherit}.form-box label{display:block;margin-bottom:14px;font-weight:700}.form-box textarea{min-height:150px}.form-note{font-size:13px;color:var(--muted)}
+.privacy-body{max-width:850px}.privacy-body h2{font-size:24px;color:var(--navy);margin-top:36px}.privacy-body p{color:#4A5863}
+@media (max-width:768px){.wrap,.wide{width:min(calc(100% - 32px),1160px)}}
+ (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
+@media (max-width:980px){.nav{display:none}.hero-inner,.empathy-grid,.reason-grid,.board,.message-wrap,.faq-layout,.news-layout,.contact-row,.info-grid,.page-split{grid-template-columns:1fr}.reason-side,.faq-side{position:static}.deliver{border-left:0;border-top:1px solid var(--line)}.kanban,.plans,.voice-grid,.contact-cards{grid-template-columns:1fr 1fr}.proof-field{min-height:0;display:grid;gap:34px}.proof-stat{position:static!important;text-align:left!important}.footer-info,.footer-cta .wrap{grid-template-columns:1fr}.hero-panel{justify-self:start}.hint{display:none}}
+@media (max-width:640px){.sec{padding:72px 0}.sec-title{font-size:30px}.lead{font-size:16px}.hero h1,.hero h2{font-size:38px}.hero-card.c1 .hero-panel{display:none}.hero-card.c1 .hero-copy{padding-top:34px}.hero-card.c1::after{background:linear-gradient(90deg,rgba(12,23,38,.94),rgba(12,23,38,.78))}.hero-card.c2 .ph{display:none}.hero-card.c2 .hero-copy{padding-top:20px}.hero-card{min-height:auto;padding:106px 0 72px;position:relative}.hero-inner{gap:26px}.hero-panel img{height:260px}.hero-rules,.kanban,.plans,.voice-grid,.contact-cards{grid-template-columns:1fr}.reason{grid-template-columns:1fr}.reason-no{font-size:48px}.proof-stat.s1 .v,.num-big{font-size:82px}.proof-stat.s2 .v,.proof-stat.s3 .v{font-size:72px}.contact-huge{font-size:64px}.nav-pill{max-width:calc(100% - 22px);gap:12px;padding:9px 10px}.brand span{font-size:14px;max-width:146px;overflow:hidden;text-overflow:ellipsis}.nav-cta{padding:9px 12px}.page-hero{padding:126px 0 68px}.page-hero h1{font-size:34px}.info-table div{grid-template-columns:1fr}.news-row{grid-template-columns:96px 1fr}.news-row img{width:96px;height:72px}}
+</style>
+<script>document.documentElement.className+=" j";</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- 768px breakpoint via shared CSS -->
+<!-- ZOROYA:SEO -->
+<link rel="canonical" href="https://kagami-fit.github.io/trainer-ai-lab-hp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trainer AI Lab｜トレーナー向けAI活用支援">
+<meta property="og:description" content="Trainer AI Labは、パーソナルトレーナー向けにAI講座と個別AIコンサルを提供します。カルテ、LINE、SNS、ブログなど現場業務に合わせてAI活用を整理します。">
+<meta property="og:url" content="https://kagami-fit.github.io/trainer-ai-lab-hp/">
+<meta property="og:site_name" content="Trainer AI Lab">
+<meta property="og:image" content="https://kagami-fit.github.io/trainer-ai-lab-hp/src/ogp.jpg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trainer AI Lab｜トレーナー向けAI活用支援">
+<meta name="twitter:description" content="Trainer AI Labは、パーソナルトレーナー向けにAI講座と個別AIコンサルを提供します。カルテ、LINE、SNS、ブログなど現場業務に合わせてAI活用を整理します。">
+<meta name="twitter:image" content="https://kagami-fit.github.io/trainer-ai-lab-hp/src/ogp.jpg">
+<link rel="icon" type="image/png" href="src/favicon.png">
+<link rel="apple-touch-icon" href="src/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "LocalBusiness"], "name": "Trainer AI Lab", "url": "https://kagami-fit.github.io/trainer-ai-lab-hp/", "description": "Trainer AI Lab は、パーソナルトレーナー向けにAI講座と個別AIコンサルを提供し、業務洗い出しからAI活用を支援するサービスです。", "logo": "https://kagami-fit.github.io/trainer-ai-lab-hp/src/logo.png", "telephone": "★要確認", "address": {"@type": "PostalAddress", "streetAddress": "★要確認"}, "areaServed": "全国オンライン／東京・自由が丘、東横線沿線のレンタルジム", "openingHours": "★要確認"}, {"@type": "WebSite", "name": "Trainer AI Lab", "url": "https://kagami-fit.github.io/trainer-ai-lab-hp/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "種別", "acceptedAnswer": {"@type": "Answer", "text": "語"}}, {"@type": "Question", "name": "メインKW", "acceptedAnswer": {"@type": "Answer", "text": "パーソナルトレーナー AI わからない／パーソナルトレーナー AI 使い方"}}, {"@type": "Question", "name": "サブKW", "acceptedAnswer": {"@type": "Answer", "text": "トレーナー 業務効率化 AI／ChatGPT トレーナー 活用法／AIコンサル パーソナルトレーナー"}}, {"@type": "Question", "name": "地域", "acceptedAnswer": {"@type": "Answer", "text": "全国オンライン／東京／自由が丘／東横線沿線"}}, {"@type": "Question", "name": "関連エンティティ", "acceptedAnswer": {"@type": "Answer", "text": "パーソナルトレーナー、ChatGPT、Gemini、Claude、食事指導、カルテ入力、SNS投稿、ブログ作成、ホームページ制作、業務改善、レストラン業務改善"}}]}]}
+</script>
+<!-- /ZOROYA:SEO -->
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<!-- ZOROYA:HEADER -->
+<header class="site-header" data-header>
+  <div class="nav-pill">
+    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="src/logo.webp"><img src="src/logo.png" alt="" loading="eager" decoding="async" fetchpriority="high"></picture><span>Trainer AI Lab</span></a>
+    <nav class="nav" aria-label="主要メニュー"><a href="index.html" aria-current="page">トップ</a><a href="service.html">サービス</a><a href="about.html">代表プロフィール</a><a href="news.html">コラム</a><a href="contact.html">無料相談</a></nav>
+    <a class="nav-cta" href="contact.html">無料相談</a>
+  </div>
+</header>
+<!-- /ZOROYA:HEADER -->
+
+<!-- ZOROYA:MAIN -->
+<main id="main">
+<section class="hero">
+  <div class="stack">
+    <section class="hero-card c1"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
+      <div class="hero-copy"><div class="hero-tag">TRAINER AI LAB</div><h1>AIの使い道で<br>もう止まらない</h1><p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p><a class="btn" href="contact.html">無料相談で使い道を整理する</a></div>
+      <div class="hero-panel"><picture><source type="image/webp" srcset="src/fv.webp"><img src="src/fv.jpg" alt="トレーナー業務とAI活用を整理するイメージ" loading="eager" decoding="async" fetchpriority="high"></picture></div>
+    </div></section>
+    <section class="hero-card c2"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
+      <div class="hero-copy"><div class="hero-tag">OUR PROMISE</div><h2>AIに任せる部分と、<br>人が向き合う部分を分ける。</h2><p>全部を一気に変える必要はありません。今の仕事を棚卸しして、カルテ、LINE、SNS、ブログのどこから使うかを決めます。</p>
+      <div class="hero-rules"><div><b>カルテ</b>入力の下書き</div><div><b>LINE</b>説明の整理</div><div><b>SNS</b>発信の土台</div></div></div>
+    </div></section>
+    <section class="hero-card c3"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
+      <div class="hero-copy"><div class="hero-tag">THE PROOF</div><div class="num-big">1,500<small>人</small></div><p>年間1,500人の指導経験。パーソナルジム3店舗立ち上げ。カルテ入力が1人約10分から約1分に短縮された実体験。</p><a class="btn" href="about.html">代表プロフィールを見る</a></div>
+    </div></section>
+  </div><div class="hint">SCROLL</div>
+</section>
+<section class="sec empathy"><div class="wrap empathy-grid">
+  <div data-reveal><span class="sec-eyebrow">Unsent note</span><h2 class="sec-title">ChatGPTを開いた。<br>でも、すぐ手が止まる。</h2><p class="lead">カルテ入力に使えるのか。食事指導のLINEに使っていいのか。SNS投稿やブログはどこまで任せていいのか。AIの機能を学ぶだけでは、現場の悩みはあまり減りません。</p></div>
+  <div data-reveal><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="tab-list"><div class="tab-item"><span class="tab-dot"></span><span>ChatGPT トレーナー 活用法</span><small>OPEN</small></div><div class="tab-item"><span class="tab-dot"></span><span>食事指導 AI 使っていい</span><small>DRAFT</small></div><div class="tab-item"><span class="tab-dot"></span><span>カルテ入力 時間 短縮</span><small>OPEN</small></div></div></div><div class="memo"><p>必要なのは、トレーナーの仕事に合わせて「どこで使うか」を決めることです。</p></div></div>
+</div></section>
+<section class="sec reasons"><div class="wrap reason-grid">
+  <div class="reason-side" data-reveal><span class="sec-eyebrow">Why chosen</span><h2 class="sec-title">現場を知らないAI講座では、届きにくいところがある</h2><p class="lead">操作方法ではなく、現場の業務に落とし込むことから始めます。</p></div>
+  <div class="reason-list">
+    <article class="reason" data-reveal><span class="reason-no">01</span><div><h3>現役パーソナルトレーナーが教える</h3><p>カルテ、LINE、食事指導、SNS、顧客管理まで、実際の業務の流れで考えます。</p></div></article><article class="reason" data-reveal><span class="reason-no">02</span><div><h3>AIにお客様対応を丸投げしない</h3><p>下書きや整理にはAIを使い、専門家としての判断と温かさは人が残します。</p></div></article><article class="reason" data-reveal><span class="reason-no">03</span><div><h3>業務洗い出しから考えられる</h3><p>レストラン業務改善や経営者向けAI活用支援の経験を、トレーナー業務にも応用します。</p></div></article>
+  </div>
+</div></section>
+<section class="sec service-board"><div class="wrap"><span class="sec-eyebrow">Service design board</span><h2 class="sec-title">サービス内容を、現場業務まで分解する。</h2><div class="board" data-reveal><div>
+  <div class="lane"><span>FREE</span><div><b>無料相談</b><p>今の業務で、AIを使うべき場所と使わないほうがいい場所を一緒に整理します。</p></div></div>
+  <div class="lane"><span>COURSE</span><div><b>AI講座</b><p>AIをどう使っていいかわからないパーソナルトレーナー向けに、現場で使えるAI活用を学びます。</p></div></div>
+  <div class="lane"><span>CONSULT</span><div><b>個別AIコンサル</b><p>カルテ、LINE返信、SNS、ブログ、顧客管理、ホームページ制作などを業務に合わせて仕組み化します。</p></div></div>
+</div><aside class="deliver"><h3>整理する業務</h3><ul><li><b>カルテ入力</b><span class="chip">KARTE</span></li><li><b>LINE返信</b><span class="chip">LINE</span></li><li><b>SNS・ブログ</b><span class="chip">MEDIA</span></li><li><b>ホームページ制作</b><span class="chip">WEB</span></li></ul></aside></div></div></section>
+<section class="sec proof"><div class="wrap"><span class="sec-eyebrow">By the numbers</span><h2 class="sec-title">数字は、現場で試してきた証拠です。</h2><p class="lead">トレーナーとしての実務、AI活用の実体験、他業種の業務改善支援を合わせて、使い道を整理します。</p><div class="proof-field">
+  <div class="proof-stat s1"><div class="v"><span data-count="1500">0</span></div><div class="l">年間指導人数</div></div>
+  <div class="proof-stat s2"><div class="v"><span data-count="3">0</span></div><div class="l">ジム立ち上げ参画</div></div>
+  <div class="proof-stat s3"><div class="v"><span data-count="10">0</span>→<span data-count="1">0</span></div><div class="l">カルテ入力 約10分から約1分へ</div></div>
+  <div class="proof-stat s4"><div class="v">AI</div><div class="l">レストラン業務改善・経営者AI活用支援</div></div>
+</div><div class="voice-grid"><article class="voice"><picture><source type="image/webp" srcset="src/voice-1.webp"><img src="src/voice-1.jpg" alt="AI活用に迷うトレーナーの声" loading="lazy" decoding="async"></picture><p>ChatGPTを触ってみたけど、何に使えばいいかわからない。</p></article><article class="voice"><picture><source type="image/webp" srcset="src/voice-2.webp"><img src="src/voice-2.jpg" alt="ホームページ制作に不安がある声" loading="lazy" decoding="async"></picture><p>ホームページを作りたいけど、パソコンが苦手。</p></article><article class="voice"><picture><source type="image/webp" srcset="src/voice-3.webp"><img src="src/voice-3.jpg" alt="食事指導でAIを使う不安の声" loading="lazy" decoding="async"></picture><p>食事指導でAIを使って間違ったことを言わないか怖い。</p></article></div></div></section>
+<section class="sec message"><div class="wrap message-wrap"><div class="portrait" data-reveal><picture><source type="image/webp" srcset="src/profile.webp"><img src="src/profile.jpg" alt="Trainer AI Lab 代表 加賀美迅人" loading="lazy" decoding="async"></picture></div><div data-reveal><span class="sec-eyebrow">Message</span><h2 class="sec-title">トレーナーの時間を、人に向き合う仕事へ戻す。</h2><p class="lead">僕は、AIを「人の代わりに全部やってくれるもの」とは考えていません。トレーナーが本当に向き合いたい仕事に時間を戻すための方法だと思っています。</p><div class="note-stack"><div class="note"><b>任せる</b><p>カルテの下書き、説明整理、投稿案など、負担が大きい作業を軽くする。</p></div><div class="note"><b>残す</b><p>お客様への温かさ、専門家としての判断、最後の確認は人が担う。</p></div><div class="note"><b>整える</b><p>業務を洗い出し、使うツールと使わない場面をはっきり分ける。</p></div></div></div></div></section>
+<section class="sec pricing"><div class="wrap"><span class="sec-eyebrow">Pricing</span><h2 class="sec-title">まずは0円で、使い道を整理します。</h2><div class="price-map" data-reveal><div class="plans"><article class="plan"><span class="chip">FREE</span><h3>無料相談</h3><div class="price">0円</div><p>現在の業務状況とAI活用の方向性を整理します。</p></article><article class="plan"><span class="chip">COURSE</span><h3>AI講座</h3><div class="price">確定次第掲載</div><p>AI初心者のトレーナー向けに、現場テーマで学びます。</p></article><article class="plan"><span class="chip">CONSULT</span><h3>個別AIコンサル</h3><div class="price">確定次第掲載</div><p>あなたの業務に合わせてAI活用を仕組み化します。</p></article></div></div></div></section>
+<section class="sec faq"><div class="wrap faq-layout"><div class="faq-side"><span class="sec-eyebrow">FAQ</span><h2 class="sec-title">よくある質問</h2><p class="lead">申し込み前の不安を、ここで先に整理します。</p></div><div class="acc"><div class="faq-item is-open" data-reveal><button class="faq-q" aria-expanded="true"><span class="no">01</span><span class="tx">パーソナルトレーナーはAIを何に使えますか？</span><span class="ic">+</span></button><div class="faq-a">カルテ入力、食事指導LINE、SNS投稿、ブログ作成、顧客管理、ホームページ制作、専門知識の整理などに使えます。すべて任せるのではなく、業務ごとに向き不向きを分けます。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">02</span><span class="tx">ChatGPTを触ってみたけど、トレーナー業務で何から始めればいいですか？</span><span class="ic">+</span></button><div class="faq-a">まずは毎日時間を取られている業務から整理します。カルテ入力、LINE返信、SNS投稿など、負担が大きい作業を選ぶと始めやすいです。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">03</span><span class="tx">食事指導でAIを使っても大丈夫ですか？</span><span class="ic">+</span></button><div class="faq-a">AIの回答をそのままお客様に送る使い方はすすめません。下書きや説明整理に使い、最終判断はトレーナーが確認する前提で進めます。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">04</span><span class="tx">カルテ入力やLINE返信はAIでどこまで短縮できますか？</span><span class="ic">+</span></button><div class="faq-a">実体験では、カルテ入力が1人約10分から約1分に短縮されました。ただし業務内容や入力方法によって変わるため、無料相談で確認します。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">05</span><span class="tx">パソコンが苦手でもAIでホームページ制作はできますか？</span><span class="ic">+</span></button><div class="faq-a">可能性はあります。最初から難しい操作を覚えるのではなく、文章整理、構成作成、画像準備など、できる範囲から進めます。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">06</span><span class="tx">ChatGPT、Gemini、Claudeはどれを選べばいいですか？</span><span class="ic">+</span></button><div class="faq-a">最初から全部試す必要はありません。やりたい業務から逆算して、使うツールを絞ります。無駄に時間とお金を使わないことも大切です。</div></div>
+<div class="faq-item " data-reveal><button class="faq-q" aria-expanded="false"><span class="no">07</span><span class="tx">AI講座と個別AIコンサルの違いは何ですか？</span><span class="ic">+</span></button><div class="faq-a">AI講座は基本的な使い方を学ぶ入口です。個別AIコンサルは、あなたのカルテ、LINE、SNS、ブログなどに合わせて仕組み化します。</div></div></div></div></section>
+<section class="sec process"><div class="wrap"><span class="sec-eyebrow">Progress board</span><h2 class="sec-title">無料相談から、必要な形へ進めます。</h2><div class="kanban"><div class="col" data-reveal><h3>01 FIND</h3><div class="task"><b>知る</b><p>セミナー、SNS、ブログからTrainer AI Labを知る。</p></div></div><div class="col" data-reveal><h3>02 SORT</h3><div class="task"><b>整理</b><p>無料相談で、今の業務状況と悩みを整理する。</p></div></div><div class="col" data-reveal><h3>03 LEARN</h3><div class="task"><b>学ぶ</b><p>必要に応じてAI講座の案内を受ける。</p></div></div><div class="col" data-reveal><h3>04 BUILD</h3><div class="task"><b>整える</b><p>個別に整えたい場合は個別AIコンサルへ進む。</p></div></div><div class="col" data-reveal><h3>05 FOLLOW</h3><div class="task"><b>調整</b><p>カルテ、LINE、SNS、ブログなどを業務に合わせて調整する。</p></div></div></div></div></section>
+<section class="sec news"><div class="wrap news-layout"><div><span class="sec-eyebrow">Column</span><h2 class="sec-title">トレーナーのためのAI活用メモ</h2><p class="lead">カルテ、SNS、食事指導、ホームページ制作に関する初期コラムです。</p><a class="btn is-ghost" href="news.html">一覧を見る</a></div><div><a class="news-row" href="blog/personal-trainer-ai-start.html" data-reveal><picture><source type="image/webp" srcset="src/section-bg-workflow.webp"><img src="src/section-bg-workflow.jpg" alt="パーソナルトレーナーはAIを何に使えるのか" loading="lazy" decoding="async"></picture><div><span class="chip">2026.07.29</span><h3>パーソナルトレーナーはAIを何に使えるのか</h3><p>AIを触っても使い道が見えないパーソナルトレーナー向けに、カルテ、LINE、SNS、ブログでの使い方を整理します。</p></div></a>
+<a class="news-row" href="blog/karte-ai-time.html" data-reveal><picture><source type="image/webp" srcset="src/feature-carte.webp"><img src="src/feature-carte.jpg" alt="カルテ入力をAIで短縮する考え方" loading="lazy" decoding="async"></picture><div><span class="chip">2026.07.29</span><h3>カルテ入力をAIで短縮する考え方</h3><p>カルテ入力の時間を減らしたいトレーナー向けに、AIへ任せる下書き作成と人が確認すべき判断を分けて解説します。</p></div></a>
+<a class="news-row" href="blog/meal-support-ai-risk.html" data-reveal><picture><source type="image/webp" srcset="src/icon-food.webp"><img src="src/icon-food.png" alt="食事指導でAIを使うときの注意点" loading="lazy" decoding="async"></picture><div><span class="chip">2026.07.29</span><h3>食事指導でAIを使うときの注意点</h3><p>食事指導でAIを使う前に、下書き、説明整理、最終確認の役割分担を決めることが大切です。</p></div></a></div></div></section>
+<section class="sec info-sec"><div class="wrap info-grid"><div><span class="sec-eyebrow">Information</span><h2 class="sec-title">会社情報</h2><p class="lead">対応エリアは全国オンライン。東京・自由が丘、東横線沿線のレンタルジムも対応候補です。</p></div><div class="info-table"><div><b>屋号</b><span>Trainer AI Lab</span></div><div><b>代表</b><span>加賀美迅人（かがみ はやと）</span></div><div><b>住所</b><span>★要確認</span></div><div><b>電話</b><span>★要確認</span></div><div><b>メール</b><span>★要確認</span></div><div><b>営業時間</b><span>★要確認</span></div></div></div></section>
+<section class="sec cta-final"><div class="wrap contact-row"><div><div class="chip">CONTACT</div><div class="contact-huge">Contact</div></div><div class="contact-cards"><a class="contact-card" href="contact.html"><div>無料相談</div><span>CONSULT</span></a><a class="contact-card" href="service.html"><div>サービスを見る</div><span>SERVICE</span></a><a class="contact-card" href="news.html"><div>コラムを読む</div><span>COLUMN</span></a></div></div></section>
+</main>
+<!-- /ZOROYA:MAIN -->
+
+<!-- ZOROYA:FOOTER -->
+<footer class="site-footer">
+  <div class="footer-cta"><div class="wrap">
+    <h2>まずは、無料相談から。<br>AIの使い道を整理しましょう。</h2>
+    <a class="btn" href="contact.html">無料相談で使い道を整理する</a>
+  </div></div>
+  <div class="wrap footer-info">
+    <div><div class="footer-brand">Trainer AI Lab</div><p>代表：加賀美迅人<br>対応エリア：全国オンライン／東京・自由が丘、東横線沿線のレンタルジム<br>住所：★要確認<br>電話：★要確認<br>メール：★要確認</p></div>
+    <div><b class="chip">SITEMAP</b><a href="index.html">トップ</a><a href="service.html">サービス</a><a href="about.html">代表プロフィール</a><a href="news.html">コラム</a><a href="contact.html">無料相談</a><a href="privacy.html">プライバシーポリシー</a></div>
+    <div><b class="chip">SERVICE</b><p>パーソナルトレーナー向けAI講座<br>個別AIコンサル<br>レストラン業務改善・経営者AI活用支援</p></div>
+  </div>
+  <div class="copy"><div class="wrap">© 2026 Trainer AI Lab. All rights reserved.</div></div>
+</footer>
+<!-- /ZOROYA:FOOTER -->
+<script>
+window.addEventListener('load',function(){
+  var hd=document.querySelector('[data-header]');
+  if(hd){window.addEventListener('scroll',function(){hd.classList.toggle('is-compact',window.scrollY>40);},{passive:true});}
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item'); var open=item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  if(!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  [['.hero-card.c1','.hero-card.c2'],['.hero-card.c2','.hero-card.c3']].forEach(function(pair){
+    if(document.querySelector(pair[0])&&document.querySelector(pair[1])){
+      gsap.to(pair[0],{scale:.96,autoAlpha:.6,transformOrigin:'center top',ease:'none',scrollTrigger:{trigger:pair[1],start:'top bottom',end:'top top',scrub:true}});
+    }
+  });
+  document.querySelectorAll('[data-reveal]').forEach(function(el,i){
+    gsap.from(el,{y:28,opacity:0,duration:.8,delay:(i%4)*.04,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=Number(el.dataset.count), obj={v:0};
+    gsap.to(obj,{v:to,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:function(){el.textContent=Math.round(obj.v).toLocaleString();}});
+  });
+});
+</script>
+
+<!-- zb:lic 489e516d00feb094 -->
+</body>
+</html>

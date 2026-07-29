@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kagami-fit.github.io/trainer-ai-lab-hp/sitemap.xml
