@@ -190,8 +190,25 @@ body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(
 .footer-brand img{width:260px;height:auto;object-fit:contain;border-radius:3px}.footer-info p,.footer-info a{color:rgba(234,251,255,.70)}
 .page-hero{background:#010307}.page-hero::before{background:url("src/brand-logo-square.png") center/cover;opacity:.18;filter:saturate(1.12)}
 .post-hero h1,.post-body h2,.post-body h3,.p-card__ttl{color:#F7FBFF}.post-body p,.p-card__ex{color:#C2D2DF}
+.hero-panel.ai-map{position:relative;height:520px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(17,243,213,.22),transparent 28%),radial-gradient(circle at 75% 20%,rgba(22,135,255,.24),transparent 30%),linear-gradient(145deg,rgba(1,7,13,.88),rgba(0,0,0,.96));border-color:rgba(17,243,213,.38)}
+.hero-panel.ai-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(17,243,213,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(22,135,255,.08) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at center,#000 42%,transparent 78%)}
+.hero-panel.ai-map::after{content:"";position:absolute;inset:-24%;background:conic-gradient(from 60deg,transparent,rgba(17,243,213,.32),transparent 26%,rgba(22,135,255,.28),transparent 62%);animation:ai-spin 16s linear infinite;opacity:.62}
+.ai-core{position:absolute;left:50%;top:50%;z-index:3;width:150px;height:150px;display:grid;place-items:center;translate:-50% -50%;border:1px solid rgba(17,243,213,.65);border-radius:50%;background:radial-gradient(circle,rgba(17,243,213,.24),rgba(3,17,28,.92) 62%,rgba(0,0,0,.98));box-shadow:0 0 54px rgba(17,243,213,.34),inset 0 0 34px rgba(22,135,255,.22)}
+.ai-core span{font-family:"Space Grotesk";font-size:54px;line-height:1;font-weight:700;color:#fff;text-shadow:0 0 24px rgba(17,243,213,.48)}
+.ai-core small{position:absolute;bottom:30px;font-family:"Space Grotesk";font-size:10px;letter-spacing:.18em;color:#11F3D5}
+.ai-ring{position:absolute;inset:52px;z-index:2;border:1px dashed rgba(17,243,213,.28);border-radius:50%;animation:ai-spin 28s linear infinite reverse}
+.ai-ring.r2{inset:92px;border-color:rgba(22,135,255,.26);animation-duration:18s}
+.ai-node{position:absolute;z-index:4;width:142px;padding:14px 15px;border:1px solid rgba(17,243,213,.34);border-radius:8px;background:rgba(4,18,31,.82);box-shadow:0 0 28px rgba(17,243,213,.12);backdrop-filter:blur(10px)}
+.ai-node b{display:block;color:#fff;font-size:16px;line-height:1.2}.ai-node span{display:block;margin-top:5px;font-family:"Space Grotesk";font-size:10px;letter-spacing:.12em;color:#11F3D5}
+.ai-node.n1{left:24px;top:66px}.ai-node.n2{right:30px;top:96px}.ai-node.n3{left:46px;bottom:82px}.ai-node.n4{right:54px;bottom:56px}
+.ai-line{position:absolute;left:50%;top:50%;z-index:1;height:1px;width:210px;transform-origin:left center;background:linear-gradient(90deg,rgba(17,243,213,.9),transparent);box-shadow:0 0 14px rgba(17,243,213,.55)}
+.ai-line.l1{rotate:-148deg}.ai-line.l2{rotate:-32deg}.ai-line.l3{rotate:148deg}.ai-line.l4{rotate:34deg}
+.ai-scan{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,transparent,rgba(17,243,213,.18),transparent);height:38%;animation:ai-scan 4.5s ease-in-out infinite;mix-blend-mode:screen}
+.ai-caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:6;display:flex;justify-content:space-between;gap:16px;font-family:"Space Grotesk";font-size:10px;letter-spacing:.16em;color:rgba(234,251,255,.62)}
+@keyframes ai-spin{to{transform:rotate(360deg)}}@keyframes ai-scan{0%,100%{transform:translateY(-55%);opacity:.18}50%{transform:translateY(165%);opacity:.9}}
 @media (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
-@media (max-width:640px){.brand img{width:134px;height:38px}.nav-pill{border-radius:8px}.hero-card.c1 .hero-panel{display:none}.hero-card.c1 .ph{background-image:url("src/brand-logo-square.png");background-size:158% auto;background-position:center 12%;opacity:.55}.hero-card.c1::after{background:linear-gradient(180deg,rgba(1,3,7,.88),rgba(1,3,7,.92))}.hero h1,.hero h2{font-size:37px}.footer-brand img{width:210px}}
+@media (max-width:980px){.hero-panel.ai-map{height:420px;justify-self:stretch}.ai-node{width:128px}.ai-line{width:168px}}
+@media (max-width:640px){.brand img{width:134px;height:38px}.nav-pill{border-radius:8px}.hero-card.c1 .hero-panel{display:block}.hero-card.c1 .hero-copy{padding-top:22px}.hero-card.c1 .ph{background-image:url("src/fv.jpg");background-size:cover;background-position:center;opacity:.34}.hero-card.c1::after{background:linear-gradient(180deg,rgba(1,3,7,.86),rgba(1,3,7,.94))}.hero h1,.hero h2{font-size:37px}.hero-panel.ai-map{height:300px;margin-top:6px}.ai-core{width:104px;height:104px}.ai-core span{font-size:38px}.ai-core small{bottom:18px;font-size:8px}.ai-ring{inset:36px}.ai-ring.r2{inset:62px}.ai-node{width:100px;padding:10px}.ai-node b{font-size:13px}.ai-node span{font-size:8px}.ai-node.n1{left:12px;top:34px}.ai-node.n2{right:12px;top:50px}.ai-node.n3{left:16px;bottom:50px}.ai-node.n4{right:16px;bottom:32px}.ai-line{width:116px}.ai-caption{font-size:8px;bottom:10px}.footer-brand img{width:210px}}
 </style>
 <script>document.documentElement.className+=" j";</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -237,7 +254,17 @@ body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(
   <div class="stack">
     <section class="hero-card c1"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
       <div class="hero-copy"><div class="hero-tag">TRAINER AI LAB</div><h1>AIの使い道で<br>もう止まらない</h1><p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p><a class="btn" href="contact.html">無料相談で使い道を整理する</a></div>
-      <div class="hero-panel"><picture><source type="image/webp" srcset="src/brand-logo-square.webp"><img src="src/brand-logo-square.png" alt="Trainer AI Labのロゴ" loading="eager" decoding="async" fetchpriority="high"></picture></div>
+      <div class="hero-panel ai-map" aria-label="カルテ、LINE、SNS、ブログの使い道をAIで整理するデジタルマップ">
+        <div class="ai-ring" aria-hidden="true"></div><div class="ai-ring r2" aria-hidden="true"></div>
+        <div class="ai-line l1" aria-hidden="true"></div><div class="ai-line l2" aria-hidden="true"></div><div class="ai-line l3" aria-hidden="true"></div><div class="ai-line l4" aria-hidden="true"></div>
+        <div class="ai-core"><span>AI</span><small>USE MAP</small></div>
+        <div class="ai-node n1"><b>カルテ</b><span>KARTE DRAFT</span></div>
+        <div class="ai-node n2"><b>LINE</b><span>REPLY FLOW</span></div>
+        <div class="ai-node n3"><b>SNS</b><span>POST IDEAS</span></div>
+        <div class="ai-node n4"><b>ブログ</b><span>ARTICLE BASE</span></div>
+        <div class="ai-scan" aria-hidden="true"></div>
+        <div class="ai-caption"><span>WHERE TO USE</span><span>WHAT TO LEAVE</span></div>
+      </div>
     </div></section>
     <section class="hero-card c2"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
       <div class="hero-copy"><div class="hero-tag">OUR PROMISE</div><h2>AIに任せる部分と、<br>人が向き合う部分を分ける。</h2><p>全部を一気に変える必要はありません。今の仕事を棚卸しして、カルテ、LINE、SNS、ブログのどこから使うかを決めます。</p>
