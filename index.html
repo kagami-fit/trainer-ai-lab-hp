@@ -206,9 +206,19 @@ body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(
 .ai-scan{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,transparent,rgba(17,243,213,.18),transparent);height:38%;animation:ai-scan 4.5s ease-in-out infinite;mix-blend-mode:screen}
 .ai-caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:6;display:flex;justify-content:space-between;gap:16px;font-family:"Space Grotesk";font-size:10px;letter-spacing:.16em;color:rgba(234,251,255,.62)}
 @keyframes ai-spin{to{transform:rotate(360deg)}}@keyframes ai-scan{0%,100%{transform:translateY(-55%);opacity:.18}50%{transform:translateY(165%);opacity:.9}}
+.hero-panel.particle-form{position:relative;height:540px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(17,243,213,.18),transparent 30%),radial-gradient(circle at 82% 18%,rgba(22,135,255,.22),transparent 32%),linear-gradient(145deg,rgba(1,7,13,.92),rgba(0,0,0,.98));border-color:rgba(17,243,213,.42)}
+.hero-panel.particle-form::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(17,243,213,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(22,135,255,.075) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle at center,#000 46%,transparent 82%);z-index:0}
+.particle-form canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.pf-orbit{position:absolute;inset:58px;z-index:2;border:1px dashed rgba(17,243,213,.24);border-radius:50%;animation:ai-spin 30s linear infinite}
+.pf-orbit.o2{inset:96px;border-color:rgba(22,135,255,.24);animation-duration:20s;animation-direction:reverse}
+.pf-node{position:absolute;z-index:3;width:130px;padding:12px 14px;border:1px solid rgba(17,243,213,.34);border-radius:8px;background:rgba(2,11,20,.72);box-shadow:0 0 28px rgba(17,243,213,.13);backdrop-filter:blur(10px)}
+.pf-node b{display:block;color:#fff;font-size:15px;line-height:1.2}.pf-node span{display:block;margin-top:5px;font-family:"Space Grotesk";font-size:9px;letter-spacing:.13em;color:#11F3D5}
+.pf-node.n1{left:26px;top:54px}.pf-node.n2{right:28px;top:86px}.pf-node.n3{left:42px;bottom:78px}.pf-node.n4{right:44px;bottom:58px}
+.pf-scan{position:absolute;left:0;right:0;top:0;height:36%;z-index:4;background:linear-gradient(180deg,transparent,rgba(17,243,213,.18),transparent);animation:ai-scan 4.2s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+.pf-caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:5;display:flex;justify-content:space-between;gap:16px;font-family:"Space Grotesk";font-size:10px;letter-spacing:.16em;color:rgba(234,251,255,.62)}
 @media (hover:none){.btn,.nav a,.nav-cta,.faq-q{min-height:44px}}
-@media (max-width:980px){.hero-panel.ai-map{height:420px;justify-self:stretch}.ai-node{width:128px}.ai-line{width:168px}}
-@media (max-width:640px){.brand img{width:134px;height:38px}.nav-pill{border-radius:8px}.hero-card.c1 .hero-panel{display:block}.hero-card.c1 .hero-copy{padding-top:22px}.hero-card.c1 .ph{background-image:url("src/fv.jpg");background-size:cover;background-position:center;opacity:.34}.hero-card.c1::after{background:linear-gradient(180deg,rgba(1,3,7,.86),rgba(1,3,7,.94))}.hero h1,.hero h2{font-size:37px}.hero-panel.ai-map{height:300px;margin-top:6px}.ai-core{width:104px;height:104px}.ai-core span{font-size:38px}.ai-core small{bottom:18px;font-size:8px}.ai-ring{inset:36px}.ai-ring.r2{inset:62px}.ai-node{width:100px;padding:10px}.ai-node b{font-size:13px}.ai-node span{font-size:8px}.ai-node.n1{left:12px;top:34px}.ai-node.n2{right:12px;top:50px}.ai-node.n3{left:16px;bottom:50px}.ai-node.n4{right:16px;bottom:32px}.ai-line{width:116px}.ai-caption{font-size:8px;bottom:10px}.footer-brand img{width:210px}}
+@media (max-width:980px){.hero-panel.particle-form{height:430px;justify-self:stretch}.pf-node{width:122px}}
+@media (max-width:640px){.brand img{width:134px;height:38px}.nav-pill{border-radius:8px}.hero-card.c1 .hero-panel{display:block}.hero-card.c1 .hero-copy{padding-top:22px}.hero-card.c1 .ph{background-image:url("src/fv.jpg");background-size:cover;background-position:center;opacity:.31}.hero-card.c1::after{background:linear-gradient(180deg,rgba(1,3,7,.86),rgba(1,3,7,.94))}.hero h1,.hero h2{font-size:37px}.hero-panel.particle-form{height:312px;margin-top:6px}.pf-orbit{inset:35px}.pf-orbit.o2{inset:63px}.pf-node{width:94px;padding:9px 10px}.pf-node b{font-size:12px}.pf-node span{font-size:7px}.pf-node.n1{left:10px;top:28px}.pf-node.n2{right:10px;top:46px}.pf-node.n3{left:12px;bottom:44px}.pf-node.n4{right:12px;bottom:30px}.pf-caption{font-size:7px;bottom:9px}.footer-brand img{width:210px}}
 </style>
 <script>document.documentElement.className+=" j";</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -254,16 +264,15 @@ body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(
   <div class="stack">
     <section class="hero-card c1"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
       <div class="hero-copy"><div class="hero-tag">TRAINER AI LAB</div><h1>AIの使い道で<br>もう止まらない</h1><p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p><a class="btn" href="contact.html">無料相談で使い道を整理する</a></div>
-      <div class="hero-panel ai-map" aria-label="カルテ、LINE、SNS、ブログの使い道をAIで整理するデジタルマップ">
-        <div class="ai-ring" aria-hidden="true"></div><div class="ai-ring r2" aria-hidden="true"></div>
-        <div class="ai-line l1" aria-hidden="true"></div><div class="ai-line l2" aria-hidden="true"></div><div class="ai-line l3" aria-hidden="true"></div><div class="ai-line l4" aria-hidden="true"></div>
-        <div class="ai-core"><span>AI</span><small>USE MAP</small></div>
-        <div class="ai-node n1"><b>カルテ</b><span>KARTE DRAFT</span></div>
-        <div class="ai-node n2"><b>LINE</b><span>REPLY FLOW</span></div>
-        <div class="ai-node n3"><b>SNS</b><span>POST IDEAS</span></div>
-        <div class="ai-node n4"><b>ブログ</b><span>ARTICLE BASE</span></div>
-        <div class="ai-scan" aria-hidden="true"></div>
-        <div class="ai-caption"><span>WHERE TO USE</span><span>WHAT TO LEAVE</span></div>
+      <div class="hero-panel particle-form" aria-label="無数の粒子がAIの使い道へ集まる近未来デジタルファーストビュー">
+        <canvas id="hero-particle-canvas" aria-hidden="true"></canvas>
+        <div class="pf-orbit" aria-hidden="true"></div><div class="pf-orbit o2" aria-hidden="true"></div>
+        <div class="pf-node n1"><b>カルテ</b><span>KARTE DRAFT</span></div>
+        <div class="pf-node n2"><b>LINE</b><span>REPLY FLOW</span></div>
+        <div class="pf-node n3"><b>SNS</b><span>POST IDEAS</span></div>
+        <div class="pf-node n4"><b>ブログ</b><span>ARTICLE BASE</span></div>
+        <div class="pf-scan" aria-hidden="true"></div>
+        <div class="pf-caption"><span>PARTICLE FORM</span><span>AI USE MAP</span></div>
       </div>
     </div></section>
     <section class="hero-card c2"><div class="ph" aria-hidden="true"></div><div class="hero-inner">
@@ -330,6 +339,70 @@ body::before{opacity:.26;mix-blend-mode:screen;background-image:radial-gradient(
 <!-- /ZOROYA:FOOTER -->
 <script>
 window.addEventListener('load',function(){
+  function initParticleHero(){
+    var canvas=document.getElementById('hero-particle-canvas');
+    if(!canvas) return;
+    var ctx=canvas.getContext('2d');
+    var panel=canvas.closest('.particle-form');
+    var particles=[], mx=-9999, my=-9999, raf=0, reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build(){
+      var rect=panel.getBoundingClientRect();
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var W=Math.max(260,Math.floor(rect.width)), H=Math.max(260,Math.floor(rect.height));
+      canvas.width=Math.floor(W*dpr); canvas.height=Math.floor(H*dpr);
+      canvas.style.width=W+'px'; canvas.style.height=H+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var off=document.createElement('canvas');
+      off.width=W; off.height=H;
+      var o=off.getContext('2d');
+      o.fillStyle='#fff';
+      o.textAlign='center';
+      o.textBaseline='middle';
+      var fs=Math.min(W*.24,H*.23,126);
+      o.font='900 '+fs+"px Space Grotesk, sans-serif";
+      o.fillText('USE',W*.5,H*.43);
+      o.fillText('AI',W*.5,H*.61);
+      var data=o.getImageData(0,0,W,H).data;
+      var gap=W<420?5:6, targets=[];
+      for(var y=0;y<H;y+=gap){
+        for(var x=0;x<W;x+=gap){
+          if(data[(y*W+x)*4+3]>128) targets.push({x:x,y:y});
+        }
+      }
+      particles=targets.map(function(t,i){
+        var old=particles[i];
+        return {x:old?old.x:Math.random()*W,y:old?old.y:Math.random()*H,tx:t.x,ty:t.y,phase:Math.random()*6.28};
+      });
+      draw(true);
+    }
+    function draw(staticOnly){
+      var W=canvas.clientWidth, H=canvas.clientHeight;
+      ctx.clearRect(0,0,W,H);
+      ctx.globalCompositeOperation='lighter';
+      for(var i=0;i<particles.length;i++){
+        var p=particles[i];
+        p.x+=(p.tx-p.x)*(staticOnly?1:.055);
+        p.y+=(p.ty-p.y)*(staticOnly?1:.055);
+        var dx=p.x-mx, dy=p.y-my, d=Math.hypot(dx,dy);
+        if(!staticOnly && d>0 && d<92){ p.x+=(dx/d)*(7*(1-d/92)); p.y+=(dy/d)*(7*(1-d/92)); }
+        var a=.62+.28*Math.sin(Date.now()/520+p.phase);
+        ctx.fillStyle=i%5===0?'rgba(22,135,255,'+a+')':'rgba(17,243,213,'+a+')';
+        ctx.fillRect(p.x,p.y,W<420?1.7:2.2,W<420?1.7:2.2);
+      }
+      ctx.globalCompositeOperation='source-over';
+      if(!reduced) raf=requestAnimationFrame(draw);
+    }
+    build();
+    if(reduced){ draw(true); return; }
+    var move=function(e){
+      var r=canvas.getBoundingClientRect(), t=e.touches?e.touches[0]:e;
+      mx=t.clientX-r.left; my=t.clientY-r.top;
+    };
+    panel.addEventListener('mousemove',move,{passive:true});
+    panel.addEventListener('touchmove',move,{passive:true});
+    window.addEventListener('resize',function(){ cancelAnimationFrame(raf); build(); },{passive:true});
+  }
+  initParticleHero();
   var hd=document.querySelector('[data-header]');
   if(hd){window.addEventListener('scroll',function(){hd.classList.toggle('is-compact',window.scrollY>40);},{passive:true});}
   document.querySelectorAll('.faq-q').forEach(function(q){
