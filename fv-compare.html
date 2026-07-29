@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FV比較｜Trainer AI Lab</title>
+<meta name="description" content="Trainer AI Labのファーストビュー比較ページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#010307;color:#f7fbff;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,p{margin-top:0;text-wrap:balance;word-break:auto-phrase}
+.compare-nav{position:fixed;left:50%;top:14px;translate:-50% 0;z-index:30;width:min(920px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(17,243,213,.32);border-radius:10px;background:rgba(1,5,10,.82);backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.compare-brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900}.compare-brand img{width:156px;height:44px;object-fit:contain}
+.compare-links{display:flex;gap:8px}.compare-links a{font-family:"Space Grotesk";font-size:12px;text-decoration:none;letter-spacing:.08em;padding:9px 12px;border-radius:8px;border:1px solid rgba(17,243,213,.22);color:#bdfcff}.compare-links a:hover{background:rgba(17,243,213,.12)}
+.fv-option{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#010307}
+.fv-option::before{content:"";position:absolute;inset:0;background:url("src/fv.jpg") center/cover;opacity:.22;filter:saturate(1.05) contrast(1.1)}
+.fv-option::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,3,7,.96),rgba(1,3,7,.84) 43%,rgba(1,3,7,.50) 78%,rgba(1,3,7,.80))}
+.fv-inner{position:relative;z-index:2;width:min(1320px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:.47fr .53fr;gap:42px;align-items:center;padding:112px 0 76px}
+.copy{max-width:610px}.eyebrow{font-family:"Space Grotesk";font-size:12px;letter-spacing:.24em;color:#11f3d5;font-weight:700;margin-bottom:22px}.copy h1{font-size:clamp(42px,5.2vw,72px);line-height:1.15;font-weight:900;letter-spacing:0;margin-bottom:24px;text-shadow:0 0 34px rgba(17,243,213,.13)}.copy p{font-size:18px;color:#c6d5df;max-width:34em;margin-bottom:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 24px;border-radius:9px;background:linear-gradient(135deg,#11f3d5,#1687ff);color:#001018;text-decoration:none;font-weight:900;box-shadow:0 0 30px rgba(17,243,213,.26)}
+.choice{position:absolute;left:20px;bottom:18px;z-index:4;font-family:"Space Grotesk";font-size:12px;letter-spacing:.18em;color:rgba(234,251,255,.7)}
+.visual{position:relative;min-height:560px}
+canvas{display:block}
+.option-a .visual canvas{position:absolute;inset:-6% -12%;width:122%;height:112%;filter:drop-shadow(0 0 28px rgba(17,243,213,.22))}
+.option-a .orb{position:absolute;right:6%;top:50%;translate:0 -50%;width:min(30vw,310px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(17,243,213,.22),transparent 58%);border:1px solid rgba(17,243,213,.28);box-shadow:0 0 90px rgba(17,243,213,.18),inset 0 0 50px rgba(22,135,255,.14)}
+.option-a .halo{position:absolute;inset:8% -4% 2% 6%;border-radius:50%;background:radial-gradient(ellipse at 66% 50%,rgba(17,243,213,.22),transparent 38%),radial-gradient(ellipse at 80% 26%,rgba(22,135,255,.22),transparent 34%);filter:blur(1px)}
+.option-b .visual{min-height:580px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(17,243,213,.2),transparent 28%),linear-gradient(145deg,rgba(1,7,13,.9),rgba(0,0,0,.96));border:1px solid rgba(17,243,213,.22);box-shadow:0 34px 90px rgba(0,0,0,.42)}
+.option-b canvas{position:absolute;inset:0;width:100%;height:100%}
+.option-b .burst-core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(34vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,251,255,.10),rgba(17,243,213,.14) 22%,transparent 60%);border:1px solid rgba(17,243,213,.22);box-shadow:0 0 80px rgba(17,243,213,.18),inset 0 0 46px rgba(22,135,255,.10);pointer-events:none}
+.option-b .burst-core::before,.option-b .burst-core::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(17,243,213,.20);animation:burst-rotate 18s linear infinite}.option-b .burst-core::after{inset:26%;border-color:rgba(22,135,255,.24);animation-duration:11s;animation-direction:reverse}
+.option-c .visual{min-height:560px;perspective:1000px}
+.gate{position:absolute;inset:5% 2%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-18deg);filter:drop-shadow(0 0 34px rgba(17,243,213,.18))}
+.gate-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#11f3d5,#1687ff,transparent);box-shadow:0 0 20px rgba(17,243,213,.52);animation:gate-run 3.2s linear infinite}
+.gate-line:nth-child(1){top:10%;animation-delay:-.4s}.gate-line:nth-child(2){top:23%;animation-delay:-1.2s}.gate-line:nth-child(3){top:37%;animation-delay:-.1s}.gate-line:nth-child(4){top:52%;animation-delay:-1.8s}.gate-line:nth-child(5){top:68%;animation-delay:-.7s}.gate-line:nth-child(6){top:84%;animation-delay:-2.4s}
+.gate-panel{position:absolute;inset:18% 16%;border:1px solid rgba(17,243,213,.32);background:linear-gradient(135deg,rgba(17,243,213,.16),rgba(22,135,255,.07) 48%,rgba(1,3,7,.12));transform:translateZ(70px) skewX(-10deg);box-shadow:inset 0 0 50px rgba(17,243,213,.08),0 0 70px rgba(22,135,255,.16)}
+.gate-panel.p2{inset:8% 29% 28% 5%;transform:translateZ(28px) skewX(12deg);opacity:.7}.gate-panel.p3{inset:32% 3% 8% 42%;transform:translateZ(110px) skewX(-16deg);opacity:.82}
+.gate-copy{position:absolute;right:5%;bottom:8%;font-family:"Space Grotesk";font-size:min(8vw,86px);line-height:.9;font-weight:700;color:rgba(247,251,255,.09);letter-spacing:.04em;text-align:right;text-shadow:0 0 38px rgba(17,243,213,.16)}
+@keyframes gate-run{from{transform:translateX(-18%) scaleX(.8);opacity:.15}50%{opacity:.9}to{transform:translateX(18%) scaleX(1.1);opacity:.15}}@keyframes burst-rotate{to{transform:rotate(360deg)}}
+@media (max-width:900px){.compare-nav{align-items:center}.compare-brand img{width:132px}.compare-links a{padding:8px 10px}.fv-inner{grid-template-columns:1fr;padding-top:104px}.visual,.option-b .visual,.option-c .visual{min-height:380px}.copy h1{font-size:42px}.copy p{font-size:16px}.choice{position:relative;left:auto;bottom:auto;width:min(1320px,calc(100% - 40px));margin:-48px auto 28px}}
+@media (max-width:560px){.compare-nav{top:10px;width:calc(100% - 22px);padding:8px}.compare-brand img{width:128px}.compare-links{gap:5px}.compare-links a{font-size:10px;padding:8px}.fv-inner{width:min(100% - 32px,1320px);gap:22px}.copy h1{font-size:36px}.visual,.option-b .visual,.option-c .visual{min-height:300px}.option-b .burst-core{width:220px}.btn{width:100%}.choice{width:calc(100% - 32px);font-size:10px}}
+</style>
+</head>
+<body>
+<nav class="compare-nav" aria-label="FV案の切り替え">
+  <a class="compare-brand" href="index.html"><picture><source type="image/webp" srcset="src/brand-logo-wide.webp"><img src="src/brand-logo-wide.png" alt="Trainer AI Lab"></picture></a>
+  <div class="compare-links"><a href="#a">A案</a><a href="#b">B案</a><a href="#c">C案</a></div>
+</nav>
+
+<section class="fv-option option-a" id="a">
+  <div class="fv-inner">
+    <div class="copy">
+      <div class="eyebrow">A / SIGNAL FLOW</div>
+      <h1>AIの使い道で<br>もう止まらない</h1>
+      <p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p>
+      <a class="btn" href="contact.html">無料相談で使い道を整理する</a>
+    </div>
+    <div class="visual" aria-label="AI活用が流れ出すシグナル表現"><div class="halo"></div><canvas id="canvas-a"></canvas><div class="orb"></div></div>
+  </div>
+  <div class="choice">A案：抽象的な光の流れ。今の方向性を一番上品にした案。</div>
+</section>
+
+<section class="fv-option option-b" id="b">
+  <div class="fv-inner">
+    <div class="copy">
+      <div class="eyebrow">B / NEURAL BURST</div>
+      <h1>AIの使い道で<br>もう止まらない</h1>
+      <p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p>
+      <a class="btn" href="contact.html">無料相談で使い道を整理する</a>
+    </div>
+    <div class="visual" aria-label="迷いがほどけて広がる粒子の爆発表現"><canvas id="canvas-b"></canvas><div class="burst-core" aria-hidden="true"></div></div>
+  </div>
+  <div class="choice">B案：粒子がほどけるインパクト。テック感を一番強く出す案。</div>
+</section>
+
+<section class="fv-option option-c" id="c">
+  <div class="fv-inner">
+    <div class="copy">
+      <div class="eyebrow">C / GLASS GATE</div>
+      <h1>AIの使い道で<br>もう止まらない</h1>
+      <p>カルテ、LINE、SNS、ブログ。トレーナー業務に合わせてAIを使う入口を作ります。</p>
+      <a class="btn" href="contact.html">無料相談で使い道を整理する</a>
+    </div>
+    <div class="visual" aria-label="AI活用の入口が開くガラスゲート表現">
+      <div class="gate"><div class="gate-line"></div><div class="gate-line"></div><div class="gate-line"></div><div class="gate-line"></div><div class="gate-line"></div><div class="gate-line"></div><div class="gate-panel"></div><div class="gate-panel p2"></div><div class="gate-panel p3"></div></div>
+      <div class="gate-copy">OPEN<br>FLOW</div>
+    </div>
+  </div>
+  <div class="choice">C案：入口が開く感じ。講座・ラボ感を残しつつ一番シャープな案。</div>
+</section>
+
+<script>
+function setupCanvas(canvas, draw){
+  var ctx=canvas.getContext('2d'), W=0, H=0, dpr=1, mouse={x:.5,y:.5};
+  function resize(){
+    var r=canvas.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(260,Math.floor(r.width)); H=Math.max(240,Math.floor(r.height));
+    canvas.width=Math.floor(W*dpr); canvas.height=Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function move(e){var r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;mouse.x=(t.clientX-r.left)/r.width;mouse.y=(t.clientY-r.top)/r.height}
+  canvas.addEventListener('mousemove',move,{passive:true});canvas.addEventListener('touchmove',move,{passive:true});window.addEventListener('resize',resize,{passive:true});resize();
+  function loop(now){draw(ctx,W,H,mouse,now);requestAnimationFrame(loop)} requestAnimationFrame(loop);
+}
+function bez(p0,p1,p2,p3,t){var u=1-t,tt=t*t,uu=u*u;return{x:uu*u*p0.x+3*uu*t*p1.x+3*u*tt*p2.x+tt*t*p3.x,y:uu*u*p0.y+3*uu*t*p1.y+3*u*tt*p2.y+tt*t*p3.y}}
+setupCanvas(document.getElementById('canvas-a'),function(ctx,W,H,m,now){
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='screen';
+  for(var i=0;i<30;i++){var s=(i-15)/15,y=H*(.5+s*.34),wob=Math.sin(now*.00055+i)*H*.035,p0={x:-W*.08,y:y},p1={x:W*.22,y:y-H*.28+wob},p2={x:W*.62,y:H*(.18+.64*i/30)},p3={x:W*1.06,y:H*(.47+s*.18)+(m.x-.5)*H*.12};ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.bezierCurveTo(p1.x,p1.y,p2.x,p2.y,p3.x,p3.y);var g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(17,243,213,0)');g.addColorStop(.32,i%4?'rgba(22,135,255,.38)':'rgba(17,243,213,.72)');g.addColorStop(.76,'rgba(17,243,213,.34)');g.addColorStop(1,'rgba(17,243,213,0)');ctx.strokeStyle=g;ctx.lineWidth=i%5?1:1.8;ctx.stroke();for(var k=0;k<2;k++){var pt=bez(p0,p1,p2,p3,(now*(.00012+i*.000004)+k*.48+i*.03)%1);ctx.beginPath();ctx.fillStyle=k?'rgba(17,243,213,.7)':'rgba(255,255,255,.9)';ctx.shadowColor='rgba(17,243,213,.85)';ctx.shadowBlur=16;ctx.arc(pt.x,pt.y,i%5?1.5:2.3,0,Math.PI*2);ctx.fill()}}ctx.shadowBlur=0;ctx.globalCompositeOperation='source-over';
+});
+setupCanvas(document.getElementById('canvas-b'),function(ctx,W,H,m,now){
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';var cx=W*.5+(m.x-.5)*30,cy=H*.5+(m.y-.5)*24;for(var i=0;i<420;i++){var a=i*.618+now*.00022,r=(i%90)*3.2+Math.sin(now*.001+i)*14,x=cx+Math.cos(a)*r,y=cy+Math.sin(a*1.4)*r*.72,alpha=Math.max(.08,1-r/(W*.7));ctx.fillStyle=i%7===0?'rgba(255,255,255,'+alpha+')':i%3?'rgba(17,243,213,'+alpha*.72+')':'rgba(22,135,255,'+alpha*.58+')';ctx.fillRect(x,y,i%11?2:3,i%11?2:3)}for(var q=0;q<8;q++){ctx.beginPath();ctx.arc(cx,cy,48+q*34+Math.sin(now*.001+q)*8,0,Math.PI*2);ctx.strokeStyle=q%2?'rgba(22,135,255,.12)':'rgba(17,243,213,.16)';ctx.stroke()}ctx.globalCompositeOperation='source-over';
+});
+</script>
+</body>
+</html>
